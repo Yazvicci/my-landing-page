@@ -1,1 +1,903 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Atelier Intérieur — Décoration minimaliste</title>
+  <meta name="description" content="Landing page minimaliste et moderne sur la décoration d’intérieur. Ambiance, conseils, accompagnement." />
+
+  <style>
+    :root{
+      --bg: #0b0c0f;
+      --card: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.14);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --r: 22px;
+
+      --a: #c8f1dd; /* accent 1 */
+      --b: #d9c7ff; /* accent 2 */
+      --c: #ffd7c2; /* accent 3 */
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(200,241,221,.20), transparent 60%),
+                  radial-gradient(900px 700px at 90% 10%, rgba(217,199,255,.18), transparent 55%),
+                  radial-gradient(900px 700px at 60% 120%, rgba(255,215,194,.12), transparent 60%),
+                  var(--bg);
+      overflow-x:hidden;
+    }
+
+    /* Subtle grain */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      opacity:.22;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1120px, calc(100% - 48px)); margin:0 auto}
+
+    /* Top nav */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(11,12,15,.78), rgba(11,12,15,.35));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav .inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+      letter-spacing:.3px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius: 12px;
+      background:
+        radial-gradient(10px 10px at 30% 35%, rgba(255,255,255,.9), transparent 55%),
+        conic-gradient(from 210deg, rgba(200,241,221,.9), rgba(217,199,255,.9), rgba(255,215,194,.9), rgba(200,241,221,.9));
+      box-shadow: 0 14px 40px rgba(0,0,0,.45);
+      border:1px solid rgba(255,255,255,.18);
+    }
+    .brand span{font-weight:650}
+    .navlinks{
+      display:flex; gap:18px; align-items:center;
+      color: var(--muted);
+      font-size:14px;
+    }
+    .navlinks a{
+      padding:10px 10px;
+      border-radius: 999px;
+      transition: .2s ease;
+    }
+    .navlinks a:hover{
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(200,241,221,.12), rgba(217,199,255,.10));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 14px 40px rgba(0,0,0,.25);
+      cursor:pointer;
+      user-select:none;
+    }
+    .pill b{font-size:13px}
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.2));
+      box-shadow: 0 0 0 6px rgba(200,241,221,.12);
+    }
+
+    /* Hero */
+    header{
+      position:relative;
+      padding: 56px 0 24px;
+    }
+    .hero{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+    @media (max-width: 920px){
+      .hero{grid-template-columns: 1fr; gap:18px}
+      .navlinks{display:none}
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero-left{padding: 28px}
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-size: 13px;
+      width: fit-content;
+    }
+    .badge .spark{
+      width:10px; height:10px; border-radius:999px;
+      background: conic-gradient(from 0deg, rgba(200,241,221,1), rgba(217,199,255,1), rgba(255,215,194,1), rgba(200,241,221,1));
+      box-shadow: 0 0 0 6px rgba(255,255,255,.04);
+    }
+    h1{
+      margin: 16px 0 10px;
+      font-size: clamp(34px, 4.2vw, 56px);
+      line-height: 1.02;
+      letter-spacing: -0.9px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 56ch;
+    }
+
+    .cta-row{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top: 14px;
+      align-items:center;
+    }
+    .btn{
+      position:relative;
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight: 650;
+      cursor:pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      will-change: transform;
+      user-select:none;
+    }
+    .btn:hover{background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22)}
+    .btn:active{transform: translateY(1px) scale(.99)}
+
+    .btn.primary{
+      background: linear-gradient(90deg, rgba(200,241,221,.22), rgba(217,199,255,.18));
+      border-color: rgba(255,255,255,.22);
+    }
+    .btn .arrow{
+      width:18px; height:18px;
+      display:inline-block;
+      transform: translateX(0);
+      transition: transform .18s ease;
+    }
+    .btn:hover .arrow{transform: translateX(2px)}
+
+    .kpi{
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .kpi .item{
+      display:flex; align-items:center; gap:8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .kpi .n{color: var(--text); font-weight: 720}
+
+    /* Right hero visual */
+    .hero-right{min-height: 360px}
+    .visual{
+      height:100%;
+      position:relative;
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+    .canvas{
+      flex:1;
+      border-radius: calc(var(--r) - 6px);
+      border: 1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(800px 500px at 40% 20%, rgba(200,241,221,.18), transparent 55%),
+        radial-gradient(600px 420px at 80% 40%, rgba(217,199,255,.16), transparent 55%),
+        radial-gradient(560px 440px at 60% 90%, rgba(255,215,194,.12), transparent 55%),
+        rgba(255,255,255,.03);
+      overflow:hidden;
+      position:relative;
+    }
+    .blob{
+      position:absolute; inset:auto;
+      width: 320px; height: 320px;
+      border-radius: 999px;
+      filter: blur(28px);
+      opacity:.7;
+      transform: translate3d(0,0,0);
+      will-change: transform;
+      mix-blend-mode: screen;
+    }
+    .blob.a{background: rgba(200,241,221,.6); left:-70px; top:-70px}
+    .blob.b{background: rgba(217,199,255,.55); right:-80px; top:30px}
+    .blob.c{background: rgba(255,215,194,.42); left: 60px; bottom:-120px}
+
+    .room{
+      position:absolute; inset:0;
+      display:grid;
+      place-items:center;
+      padding: 26px;
+    }
+    .frame{
+      width: min(430px, 92%);
+      aspect-ratio: 4/3;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.18);
+      background:
+        linear-gradient(140deg, rgba(255,255,255,.12), rgba(255,255,255,.04)),
+        radial-gradient(700px 380px at 50% 0%, rgba(255,255,255,.10), transparent 55%);
+      box-shadow: 0 22px 70px rgba(0,0,0,.45);
+      position:relative;
+      overflow:hidden;
+    }
+    .frame::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(10px 10px at 22% 34%, rgba(255,255,255,.85), transparent 60%),
+        radial-gradient(12px 12px at 72% 40%, rgba(255,255,255,.55), transparent 60%),
+        linear-gradient(135deg, rgba(200,241,221,.16), rgba(217,199,255,.12), rgba(255,215,194,.10));
+      opacity:.55;
+      filter: blur(0px);
+    }
+    .frame .ui{
+      position:absolute; inset: 12px;
+      border-radius: 14px;
+      background: rgba(11,12,15,.55);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      padding: 14px;
+    }
+    .ui .top{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .chips{display:flex; gap:6px; flex-wrap:wrap}
+    .chip{
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.78);
+    }
+    .ui .mid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+    .tile{
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      padding: 12px;
+      min-height: 88px;
+      position:relative;
+      overflow:hidden;
+    }
+    .tile b{display:block; font-size: 12px; color: rgba(255,255,255,.82); margin-bottom: 6px}
+    .tile span{font-size: 12px; color: var(--muted); line-height:1.35}
+    .tile::after{
+      content:"";
+      position:absolute; inset:auto;
+      width:120px; height:120px;
+      border-radius:999px;
+      right:-60px; bottom:-60px;
+      background: radial-gradient(circle at 30% 30%, rgba(200,241,221,.35), transparent 60%);
+      filter: blur(2px);
+    }
+
+    .ui .bottom{
+      display:flex; align-items:center; justify-content:space-between;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .progress{
+      height: 10px; width: 58%;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+      position:relative;
+    }
+    .bar{
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(200,241,221,.8), rgba(217,199,255,.7), rgba(255,215,194,.6));
+      border-radius: 999px;
+      filter: saturate(1.05);
+    }
+
+    /* Sections */
+    section{padding: 22px 0}
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 920px){
+      .grid3{grid-template-columns:1fr}
+    }
+    .feature{padding: 18px}
+    .feature h3{margin: 10px 0 6px; font-size: 16px}
+    .feature p{margin: 0; color: var(--muted); line-height: 1.6; font-size: 14px}
+    .icon{
+      width:40px; height:40px; border-radius: 14px;
+      display:grid; place-items:center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    /* Before/After */
+    .split{
+      padding: 18px;
+      display:grid;
+      grid-template-columns: 1fr .95fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 920px){
+      .split{grid-template-columns:1fr}
+    }
+    .split h2{margin: 4px 0 6px; font-size: 22px; letter-spacing:-.3px}
+    .split p{margin:0; color:var(--muted); line-height:1.65}
+    .ba{
+      border-radius: calc(var(--r) - 6px);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      overflow:hidden;
+      position:relative;
+      min-height: 260px;
+    }
+    .ba .layer{
+      position:absolute; inset:0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.04);
+      filter: saturate(1.05);
+    }
+    .ba .before{
+      background-image:
+        radial-gradient(700px 340px at 30% 20%, rgba(255,255,255,.20), transparent 55%),
+        linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.02)),
+        url("https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1400&q=60");
+      opacity: .95;
+    }
+    .ba .after-wrap{
+      position:absolute; inset:0;
+      width:50%;
+      overflow:hidden;
+      border-right: 1px solid rgba(255,255,255,.22);
+    }
+    .ba .after{
+      background-image:
+        radial-gradient(700px 340px at 60% 30%, rgba(200,241,221,.18), transparent 55%),
+        linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.02)),
+        url("https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=60");
+      opacity: .98;
+    }
+    .ba .handle{
+      position:absolute; top:0; bottom:0; left:50%;
+      width: 2px;
+      background: rgba(255,255,255,.22);
+    }
+    .ba .knob{
+      position:absolute;
+      left:50%; top:50%;
+      transform: translate(-50%, -50%);
+      width: 46px; height: 46px;
+      border-radius: 999px;
+      background: rgba(11,12,15,.58);
+      border: 1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(10px);
+      display:grid; place-items:center;
+      box-shadow: 0 18px 50px rgba(0,0,0,.45);
+      cursor: grab;
+      user-select:none;
+    }
+    .knob:active{cursor: grabbing}
+    .chev{
+      width: 18px; height: 18px;
+      display:inline-block;
+      background:
+        linear-gradient(45deg, transparent 45%, rgba(255,255,255,.88) 45%, rgba(255,255,255,.88) 55%, transparent 55%),
+        linear-gradient(-45deg, transparent 45%, rgba(255,255,255,.88) 45%, rgba(255,255,255,.88) 55%, transparent 55%);
+      background-size: 10px 10px, 10px 10px;
+      background-position: left center, right center;
+      background-repeat:no-repeat;
+      opacity:.85;
+    }
+    .tag{
+      position:absolute; top:12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(11,12,15,.55);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.86);
+      font-size: 12px;
+      backdrop-filter: blur(10px);
+    }
+    .tag.before{left:12px}
+    .tag.after{right:12px}
+
+    /* Footer + form */
+    footer{padding: 18px 0 30px}
+    .footer{
+      padding: 18px;
+      display:flex; gap:14px; flex-wrap:wrap;
+      align-items:center; justify-content:space-between;
+    }
+    .form{
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+    }
+    input{
+      appearance:none;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 12px 12px;
+      color: var(--text);
+      min-width: 240px;
+      outline:none;
+    }
+    input::placeholder{color: rgba(255,255,255,.42)}
+    .mini{
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Reveal animations */
+    .reveal{
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);
+      will-change: opacity, transform;
+    }
+    .reveal.in{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating cursor glow */
+    .glow{
+      position:fixed;
+      width: 420px; height: 420px;
+      left: 0; top: 0;
+      transform: translate(-50%, -50%);
+      pointer-events:none;
+      background: radial-gradient(circle at 30% 30%, rgba(200,241,221,.16), transparent 55%),
+                  radial-gradient(circle at 70% 40%, rgba(217,199,255,.14), transparent 58%),
+                  radial-gradient(circle at 50% 70%, rgba(255,215,194,.10), transparent 60%);
+      filter: blur(18px);
+      opacity: .75;
+      mix-blend-mode: screen;
+      z-index: 0;
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+      .glow{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="container inner">
+      <a class="brand" href="#top" aria-label="Aller en haut">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Atelier Intérieur</span>
+      </a>
+
+      <div class="navlinks" aria-label="Navigation">
+        <a href="#services">Services</a>
+        <a href="#avantapres">Avant/Après</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <button class="pill magnetic" id="themeBtn" type="button" aria-label="Basculer le mode">
+        <span class="dot" aria-hidden="true"></span>
+        <b>Ambiance</b>
+      </button>
+    </div>
+  </nav>
+
+  <header id="top">
+    <div class="container hero">
+      <div class="card hero-left reveal">
+        <div class="badge">
+          <span class="spark" aria-hidden="true"></span>
+          <span>Décoration d’intérieur — minimalisme chaleureux</span>
+        </div>
+
+        <h1>Un intérieur <span style="background:linear-gradient(90deg, rgba(200,241,221,.95), rgba(217,199,255,.95)); -webkit-background-clip:text; background-clip:text; color:transparent;">calme</span>, <span style="background:linear-gradient(90deg, rgba(217,199,255,.95), rgba(255,215,194,.95)); -webkit-background-clip:text; background-clip:text; color:transparent;">moderne</span> et vraiment à toi.</h1>
+
+        <p class="sub">
+          Moodboard, harmonies de matières, optimisation de l’espace : on conçoit une ambiance claire et élégante,
+          sans surcharge. Simple. Durable. Beau.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary magnetic" href="#contact">
+            Demander un audit
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn magnetic" href="#avantapres">Voir une transformation</a>
+        </div>
+
+        <div class="kpi" aria-label="Indicateurs">
+          <div class="item"><span class="n" data-count="48">0</span>h <span>de délai moyen</span></div>
+          <div class="item"><span class="n" data-count="120">0</span>+ <span>moodboards</span></div>
+          <div class="item"><span class="n" data-count="4">0</span> <span>étapes claires</span></div>
+        </div>
+      </div>
+
+      <div class="card hero-right reveal" aria-label="Visuel d’ambiance">
+        <div class="visual">
+          <div class="canvas" id="canvas">
+            <div class="blob a" aria-hidden="true"></div>
+            <div class="blob b" aria-hidden="true"></div>
+            <div class="blob c" aria-hidden="true"></div>
+
+            <div class="room">
+              <div class="frame" id="frame">
+                <div class="ui">
+                  <div class="top">
+                    <span>Palette</span>
+                    <div class="chips" aria-hidden="true">
+                      <span class="chip">lin</span>
+                      <span class="chip">bois clair</span>
+                      <span class="chip">noir doux</span>
+                    </div>
+                  </div>
+
+                  <div class="mid">
+                    <div class="tile">
+                      <b>Lumière</b>
+                      <span>voilage + source chaude<br/>angles doux</span>
+                    </div>
+                    <div class="tile">
+                      <b>Matières</b>
+                      <span>textiles naturels<br/>grain subtil</span>
+                    </div>
+                    <div class="tile">
+                      <b>Espace</b>
+                      <span>circulation fluide<br/>rangement discret</span>
+                    </div>
+                    <div class="tile">
+                      <b>Détails</b>
+                      <span>1 objet fort<br/>équilibre visuel</span>
+                    </div>
+                  </div>
+
+                  <div class="bottom">
+                    <span>Progression</span>
+                    <div class="progress" aria-label="Barre de progression décorative">
+                      <div class="bar" id="bar"></div>
+                    </div>
+                    <span id="barPct">0%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini">Astuce : bouge la souris, tout est légèrement “vivant”.</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="services" class="reveal">
+      <div class="grid3">
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">⟡</div>
+          <h3>Audit express</h3>
+          <p>On analyse ton espace, tes contraintes, tes goûts. Résultat : un plan clair, sans bla-bla.</p>
+        </article>
+
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">▦</div>
+          <h3>Moodboard & palette</h3>
+          <p>Couleurs, matières, lumière. Une harmonie cohérente, pensée pour durer et rester intemporelle.</p>
+        </article>
+
+        <article class="card feature">
+          <div class="icon" aria-hidden="true">⌂</div>
+          <h3>Shopping list</h3>
+          <p>Une liste courte et efficace. Priorité aux pièces fortes + basiques solides.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="avantapres" class="reveal">
+      <div class="card split">
+        <div>
+          <h2>Avant / Après — une transformation subtile</h2>
+          <p>
+            Fais glisser le curseur : même pièce, mais plus de respiration visuelle, une palette apaisée et des volumes mieux lisibles.
+          </p>
+          <div style="height:10px"></div>
+          <p class="mini">Images : Unsplash (démo). Tu peux remplacer les URLs par tes propres photos.</p>
+        </div>
+
+        <div class="ba" id="ba">
+          <div class="layer before" aria-hidden="true"></div>
+          <div class="after-wrap" id="afterWrap" aria-hidden="true">
+            <div class="layer after"></div>
+          </div>
+          <div class="handle" id="handle" aria-hidden="true"></div>
+          <div class="knob" id="knob" role="slider" aria-label="Curseur avant/après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+            <span class="chev" aria-hidden="true"></span>
+          </div>
+          <div class="tag before">Avant</div>
+          <div class="tag after">Après</div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="reveal">
+      <div class="card footer">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="logo" aria-hidden="true" style="width:30px;height:30px;border-radius:12px;"></div>
+            <div>
+              <div style="font-weight:700; letter-spacing:-.2px;">Atelier Intérieur</div>
+              <div class="mini">Reçois une mini-audit + 3 recommandations en 48h</div>
+            </div>
+          </div>
+        </div>
+
+        <form class="form" onsubmit="return false" aria-label="Formulaire de contact">
+          <input id="email" type="email" placeholder="Ton email" autocomplete="email" required />
+          <button class="btn primary magnetic" id="sendBtn" type="submit">
+            Envoyer
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+          <span class="mini" id="formMsg" role="status" aria-live="polite"></span>
+        </form>
+      </div>
+
+      <div class="mini" style="text-align:center; padding-top:14px; opacity:.75">
+        © <span id="year"></span> — Démo GitHub Pages • HTML/CSS/JS (1 fichier)
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Helpers
+    const $ = (s, el=document) => el.querySelector(s);
+    const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+
+    // Year
+    $("#year").textContent = new Date().getFullYear();
+
+    // Cursor glow follows mouse (smooth)
+    const glow = $(".glow");
+    let gx = innerWidth * 0.3, gy = innerHeight * 0.2, tx = gx, ty = gy;
+    const moveGlow = (x,y) => { tx = x; ty = y; };
+    window.addEventListener("pointermove", (e) => moveGlow(e.clientX, e.clientY), {passive:true});
+
+    function rafGlow(){
+      gx += (tx - gx) * 0.08;
+      gy += (ty - gy) * 0.08;
+      glow.style.transform = `translate(${gx}px, ${gy}px) translate(-50%, -50%)`;
+      requestAnimationFrame(rafGlow);
+    }
+    requestAnimationFrame(rafGlow);
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries){
+        if (e.isIntersecting) e.target.classList.add("in");
+      }
+    }, {threshold: 0.12});
+    $$(".reveal").forEach(el => io.observe(el));
+
+    // Count-up animation
+    const counters = $$("[data-count]");
+    let counted = false;
+    const counterIO = new IntersectionObserver((entries) => {
+      for (const e of entries){
+        if (!e.isIntersecting) continue;
+        if (counted) return;
+        counted = true;
+
+        counters.forEach(el => {
+          const target = Number(el.dataset.count || "0");
+          const start = 0;
+          const dur = 900 + Math.random()*500;
+          const t0 = performance.now();
+
+          function tick(t){
+            const p = Math.min(1, (t - t0) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(start + (target - start) * eased);
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+    }, {threshold: 0.4});
+    counterIO.observe($("header"));
+
+    // Progress bar in hero (loop)
+    const bar = $("#bar");
+    const barPct = $("#barPct");
+    let prog = 0;
+    function animateBar(){
+      prog += 0.55;
+      if (prog > 100) prog = 0;
+      bar.style.width = prog.toFixed(1) + "%";
+      barPct.textContent = Math.round(prog) + "%";
+      requestAnimationFrame(animateBar);
+    }
+    requestAnimationFrame(animateBar);
+
+    // Subtle parallax blobs + tilt frame
+    const canvas = $("#canvas");
+    const frame = $("#frame");
+    const blobs = $$(".blob", canvas);
+    let px = 0, py = 0, vx = 0, vy = 0;
+
+    canvas.addEventListener("pointermove", (e) => {
+      const r = canvas.getBoundingClientRect();
+      px = (e.clientX - (r.left + r.width/2)) / r.width;   // -0.5..0.5 approx
+      py = (e.clientY - (r.top + r.height/2)) / r.height;
+    }, {passive:true});
+
+    function animateParallax(){
+      vx += (px - vx) * 0.07;
+      vy += (py - vy) * 0.07;
+
+      const tiltX = (-vy * 9);
+      const tiltY = (vx * 10);
+      frame.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateZ(0)`;
+
+      blobs[0].style.transform = `translate(${vx*60}px, ${vy*60}px)`;
+      blobs[1].style.transform = `translate(${vx*-70}px, ${vy*50}px)`;
+      blobs[2].style.transform = `translate(${vx*40}px, ${vy*-80}px)`;
+
+      requestAnimationFrame(animateParallax);
+    }
+    requestAnimationFrame(animateParallax);
+
+    // Magnetic hover (buttons)
+    const magnetics = $$(".magnetic");
+    magnetics.forEach(el => {
+      let mx=0,my=0;
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width/2)) / r.width;
+        const dy = (e.clientY - (r.top + r.height/2)) / r.height;
+        mx = dx * 10;
+        my = dy * 10;
+        el.style.transform = `translate(${mx}px, ${my}px)`;
+      }, {passive:true});
+
+      el.addEventListener("pointerleave", () => {
+        el.style.transform = "translate(0,0)";
+      }, {passive:true});
+    });
+
+    // Before/After slider
+    const ba = $("#ba");
+    const afterWrap = $("#afterWrap");
+    const handle = $("#handle");
+    const knob = $("#knob");
+    let dragging = false;
+    let value = 50;
+
+    function setBA(v){
+      value = Math.max(0, Math.min(100, v));
+      afterWrap.style.width = value + "%";
+      handle.style.left = value + "%";
+      knob.style.left = value + "%";
+      knob.setAttribute("aria-valuenow", String(Math.round(value)));
+    }
+    setBA(50);
+
+    function pointerToValue(clientX){
+      const r = ba.getBoundingClientRect();
+      return ((clientX - r.left) / r.width) * 100;
+    }
+
+    knob.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      knob.setPointerCapture(e.pointerId);
+    });
+    ba.addEventListener("pointerdown", (e) => {
+      if (e.target === knob) return;
+      setBA(pointerToValue(e.clientX));
+    });
+
+    ba.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      setBA(pointerToValue(e.clientX));
+    }, {passive:true});
+
+    window.addEventListener("pointerup", () => dragging = false, {passive:true});
+
+    // Keyboard control slider
+    knob.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); setBA(value - 2); }
+      if (e.key === "ArrowRight") { e.preventDefault(); setBA(value + 2); }
+      if (e.key === "Home") { e.preventDefault(); setBA(0); }
+      if (e.key === "End") { e.preventDefault(); setBA(100); }
+    });
+
+    // Fake form submit (demo)
+    const formMsg = $("#formMsg");
+    $("#sendBtn").addEventListener("click", () => {
+      const email = $("#email").value.trim();
+      if (!email) { formMsg.textContent = "Entre un email valide 🙂"; return; }
+      formMsg.textContent = "Merci ! On revient vers toi rapidement.";
+      $("#email").value = "";
+      setTimeout(() => formMsg.textContent = "", 3500);
+    });
+
+    // Theme vibe toggle (just shifts background accents)
+    let vibe = 0;
+    $("#themeBtn").addEventListener("click", () => {
+      vibe = (vibe + 1) % 3;
+      const root = document.documentElement;
+      if (vibe === 0){
+        root.style.setProperty("--a", "#c8f1dd");
+        root.style.setProperty("--b", "#d9c7ff");
+        root.style.setProperty("--c", "#ffd7c2");
+      } else if (vibe === 1){
+        root.style.setProperty("--a", "#bfe6ff");
+        root.style.setProperty("--b", "#c9ffdf");
+        root.style.setProperty("--c", "#fff1b8");
+      } else {
+        root.style.setProperty("--a", "#ffc7d9");
+        root.style.setProperty("--b", "#c8d0ff");
+        root.style.setProperty("--c", "#c7ffe8");
+      }
+    });
+  </script>
+</body>
+</html>
 
